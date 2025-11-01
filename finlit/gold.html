@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Commodities</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            body{
+                
+                background-color: #081b29;
+            }
+            #nav {
+                border: 1px solid transparent;
+                height: 25px;
+                width: 99.9%;
+                border-radius: 10px;
+                background-color: azure;
+                display: flex;
+                align-items: center;
+            
+                
+                justify-content: space-around;
+            }
+            #nav a{
+                color: #081b29;
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 15px;
+                text-decoration: none;
+
+            }
+            #nav a:hover{
+                background-color:#081b29;
+                color: azure;
+                padding: 2%;
+                border-radius: 10px;
+            }
+            #container-1{
+                border: 1px solid transparent;
+                height: 100px;
+                width: 99%;
+                background-color: transparent;
+                margin-bottom: 2%;
+            }
+            #container-1 .c-1{
+                color: azure;
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 35px;
+                margin-left: 2%;
+                margin-bottom: -1%;
+
+            }
+            #container-1 .c-2{
+                color: azure;
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 15px;
+                margin-left: 2%;
+                float: left;
+                
+
+            }
+            #container-1 .c-3{
+                color: azure;
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 15px;
+                margin-left: -13.9%;
+                float: left;
+                margin-top: 3%;
+
+            }
+            #container-2 {
+                border: 1px solid transparent;
+                height: 250px;
+                width: 99%;
+                display: flex;
+                align-items: center;
+                justify-content: space-evenly;
+                margin-top: 10%;
+                border-radius: 2%;
+                
+
+            }
+            #container-2  #gold{
+                border: 1px solid transparent;
+                height: 99%;
+                width: 33%;
+                float: left;
+                background-color: azure;
+                
+
+            }
+            #container-2  #gold .text{
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 35px;
+                margin-left: 35%;
+
+            }
+            h4{
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-weight: lighter;
+                
+                
+
+            }
+            
+            #container-2  #info{
+                border: 1px solid transparent;
+                height: 99%;
+                width: 33%;
+                float: left;
+                background-color: azure;
+                
+
+            }
+            #container-2  #silver{
+                border: 1px solid transparent;
+                height: 99%;
+                width: 33%;
+                float: left;
+                
+                background-color: azure;
+
+            }
+            #container-2  #silver .text{
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 35px;
+                margin-left: 33%;
+
+            }
+
+
+
+
+           
+
+        </style>
+
+
+    </head>
+    <body>
+        <nav id="nav"><a href="index.html">FinLit</a><a href="index.html">Home</a><a href="">About US</a><a href="">Contact</a></nav>
+        <div id="container-1">
+            <h1 class="c-1">Comodities Prices in India</h1>
+            <h2 class="c-2" id="date">23</h2><h2 class="c-2" id="month">February</h2><h2 class="c-2" id="year">2025</h2>
+            <h3 class="c-3" id="base">Base : USD</h3>
+            <div id="container-2">
+                <div id="info">
+                    <table border="1em" style="height: 99.9%;width: 99.9%;">
+                        <tr><td>Unit</td><td>Equivalent in Grams</td></tr>
+                        <tr><td>1 XAU</td><td>31.1035 g</td></tr>
+                        <tr><td>1 Gram (g)</td><td>1 g</td></tr>
+                        <tr><td>1 Kilogram (kg)</td><td>1000 g</td></tr>
+                        <tr><td>1 Tola</td><td>11.6638 g</td></tr>
+                    </table>
+                </div>
+                <div id="gold">
+                    <span class="text">Gold</span>
+                    <h4 style="margin-left: 24%;">24K gold price :</h4>
+                    <h4 style="margin-left: 22%;font-size: 55px;margin-top: -0.5%;"id="g-price"></h4>
+                </div>
+                <div id="silver"><span class="text">Silver</span>
+                    <h4 style="margin-left: 24%;">XAG Silver price :</h4>
+                    <h4 style="margin-left: 22%;font-size: 55px;margin-top: -0.5%;" id="s-price"></h4></div>
+            </div>
+
+        </div>
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script>
+            const date = new Date();
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+            const year = date.getFullYear();
+
+
+            const dic = {
+                1 : 'January',
+                2 : 'February',
+                3 : 'March',
+                4 : 'April',
+                5 : 'May',
+                6 : 'June',
+                7 : 'July',
+                8 : 'August',
+                9 : 'September',
+                10 : 'October',
+                11 : 'November',
+                12 : 'December'
+            };
+
+            document.getElementById('date').innerHTML = " " +day;
+            document.getElementById('month').innerHTML = " " +dic[month];
+            document.getElementById('year').innerHTML = " " + year;
+
+
+
+            async function fetchgold() {
+                const api_key = '5220e954112f7309bff75e6ad740600d';
+
+                const data = await fetch('https://api.metalpriceapi.com/v1/latest?api_key=5220e954112f7309bff75e6ad740600d&base=USD&currencies=EUR,XAG,XAU');
+                const response = await data.json();
+                console.log(response);
+                document.getElementById('base').innerHTML = 'Base : ' + response.base;
+                document.getElementById('g-price').innerHTML = '$ ' + Math.floor(response.rates.USDXAU);
+                document.getElementById('s-price').innerHTML = '$ ' + Math.floor(response.rates.USDXAG);
+            };
+
+            setInterval(fetchgold(),600000);
+
+        </script>
+
+    </body>
+</html>

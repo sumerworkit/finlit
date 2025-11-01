@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exchange Rates</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            body{
+                
+                background-color: #081b29;
+            }
+            #nav {
+                border: 1px solid transparent;
+                height: 25px;
+                width: 99.9%;
+                border-radius: 10px;
+                background-color: azure;
+                display: flex;
+                align-items: center;
+            
+                
+                justify-content: space-around;
+            }
+            #nav a{
+                color: #081b29;
+                font-family: cursive;
+                font-weight: lighter;
+                font-size: 15px;
+                text-decoration: none;
+
+            }
+            #nav a:hover{
+                background-color:#081b29;
+                color: azure;
+                padding: 2%;
+                border-radius: 10px;
+            }
+            #div h2 {
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-weight: lighter;
+                font-size: 55px;
+                color: azure;
+                margin-bottom: -3%;
+                
+            }
+            h4 {
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-weight: lighter;
+                font-size: 15px;
+                color: azure;
+                margin-left:1%;
+                float: left;
+    
+
+            }
+            #div{
+                margin-left: 30%;
+            }
+            #base {
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-weight: lighter;
+                font-size: 15px;
+                color: azure;
+                margin-left:-16%;
+                margin-top: 5%;
+                float: left;
+    
+
+            }
+            table {
+                border: 1px solid ;
+                border-radius: 10px;
+                background-color: azure;
+                color: black;
+                height: 800px;
+                width: 800px;
+                margin-left: 18%;
+                margin-top: 8%;
+            }
+            table td{
+                align-items: center;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-weight: lighter;
+                font-size: 15px;
+            }
+           
+        </style>
+
+
+    </head>
+    <body>
+        <nav id="nav"><a href="index.html">FinLit</a><a href="index.html">Home</a><a href="">About US</a><a href="">Contact</a></nav>
+       
+        <div id="div">
+            <h2>
+                Exchange Rates
+            </h2>
+            <p><h4 id="date"></h4><h4 id="month"></h4><h4 id="year"></h4></p>
+            <h3 id="base">base</h3>
+</div>
+<table border="1em">
+    <tr align="center"><td>S.NO</td><td>Country</td><td>Code</td><td>Exchange Rate</td></tr>
+    <tr align="center"><td>1</td><td>India</td><td>INR</td><td id="INR"></td></tr>
+    <tr align="center" ><td>2</td><td>Japan</td><td>JPY</td><td id="JPY"></td></tr>
+    <tr align="center"><td>3</td><td>Australlia</td><td>AUD</td><td id="AUD"></td></tr>
+    <tr align="center"><td>4</td><td>Canada</td><td>CAD</td><td id="CAD"></td></tr>
+    <tr align="center"><td>5</td><td>Switzerland</td><td>CHF</td><td id="CHF"></td></tr>
+    <tr align="center"><td>6</td><td>China</td><td>CNY</td><td id="CNY"></td></tr>
+    <tr align="center"><td>7</td><td>Brazil</td><td>BRL</td><td id="BRL"></td></tr>
+    <tr align="center"><td>8</td><td>Mexico</td><td>MXN</td><td id="MXN"></td></tr>
+    <tr align="center"><td>9</td><td>Russia</td><td>RUB</td><td id="RUB"></td></tr>
+    <tr align="center"><td>10</td><td>United Arab Emirates</td><td>AED</td><td id="AED"></td></tr>
+    <tr align="center"><td>11</td><td>Saudi Arabia</td><td>SAR</td><td id="SAR"></td></tr>
+    <tr align="center"><td>12</td><td>Indonesia</td><td>IDR</td><td id="IDR"></td></tr>
+    <tr align="center"><td>13</td><td>Turkey</td><td>TRY</td><td id="TRY"></td></tr>
+    <tr align="center"><td>14</td><td>Egypt</td><td>EGP</td><td id="EGP"></td></tr>
+    <tr align="center"><td>15</td><td>Singapore</td><td>SGD</td><td id="SGD"></td></tr>
+</table>
+
+
+
+
+
+        <script>
+            const date = new Date();
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+            const year = date.getFullYear();
+
+
+            const dic = {
+                1 : 'January',
+                2 : 'February',
+                3 : 'March',
+                4 : 'April',
+                5 : 'May',
+                6 : 'June',
+                7 : 'July',
+                8 : 'August',
+                9 : 'September',
+                10 : 'October',
+                11 : 'November',
+                12 : 'December'
+            };
+            document.getElementById('date').innerHTML = day + ' ';
+            document.getElementById('month').innerHTML = dic[month] + ' ';
+            document.getElementById('year').innerHTML = year + ' ';
+          
+        </script>
+        <script src="currency.js"></script>
+    
+
+    </body>
+</html>
